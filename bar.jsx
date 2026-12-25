@@ -14,7 +14,7 @@ const style = {
     height    : styles.height + "px",
     lineHeight: styles.height + "px",
     width: "auto",
-    WebkitBackdropFilter: "blur(20px)",
+    WebkitBackdropFilter: !!settings.bar.bgTint ? "blur(20px)" : "none",
     WebkitUserSelect: "none",
     cursor: "default",
     fontFamily: styles.fontFamily,
