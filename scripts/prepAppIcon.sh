@@ -26,14 +26,35 @@ if [[ ! -f "$1.icns" ]]; then
         "/System/Applications/Utilities"
         "/System/Library/CoreServices"
         "/System/Library/CoreServices/Applications"
+        "/Applications/Xcode.app/Contents/Applications"
         "$HOME/Applications"
     )
+
+    for volume in /Volumes/*; do
+        if [[ -d "$volume/Applications" ]]; then
+            app_parent_directories+=("$volume/Applications")
+        fi
+    done
 
     for dir in "${app_parent_directories[@]}"; do
         # Loop through each directory to search for the app path
         echo "Searching: $dir..."
-        if [[ -d "$dir/$1.app" ]]; then
-            BASE_APP_URL="$dir/$1.app";
+
+        app_name="$1"
+        if [[ -d "$dir/$app_name.app" ]]; then
+            BASE_APP_URL="$dir/$app_name.app";
+            break;
+        fi
+
+        stripped_app_name="${1%.app}"
+        if [[ -d "$dir/$stripped_app_name.app" ]]; then
+            BASE_APP_URL="$dir/$stripped_app_name.app";
+            break;
+        fi
+
+        no_space_app_name="${stripped_app_name// /}"
+        if [[ -d "$dir/$no_space_app_name.app" ]]; then
+            BASE_APP_URL="$dir/$no_space_app_name.app";
             break;
         fi
     done
